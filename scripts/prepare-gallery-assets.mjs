@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
 
 // These deliveries were matched to the signed-in Skeb completed-request list.
@@ -8,6 +9,39 @@ const root = process.env.OKISO_COMMISSION_ROOT || 'D:/FOLDERS/Commissions/Bought
 const destination = process.env.OKISO_GALLERY_OUTPUT_DIR;
 if (!destination) throw new Error('Set OKISO_GALLERY_OUTPUT_DIR to the gallery asset directory on S:.');
 const sources = [
+  ['dec26-nikuniku-029o-1', 'nikuniku_029o@skeb/4029553-2.png'],
+  ['dec26-nikuniku-029o-2', 'nikuniku_029o@skeb/4029553-3.png'],
+  ['dec26-nikuniku-029o-3', 'nikuniku_029o@skeb/4029553-4.png'],
+  ['dec26-nikuniku-029o-4', 'nikuniku_029o@skeb/4029553-5.png'],
+  ['dec26-nikuniku-029o-5', 'nikuniku_029o@skeb/4029553-6.png'],
+  ['dec26-nikuniku-029o-6', 'nikuniku_029o@skeb/4029553-7.png'],
+  ['dec26-nikuniku-029o-7', 'nikuniku_029o@skeb/4029553-8.png'],
+  ['dec26-nikuniku-029o-8', 'nikuniku_029o@skeb/converted/4029553-open-eyes-chibi-message.png'],
+  ['dec26-nikuniku-029o-9', 'nikuniku_029o@skeb/converted/4029553-smiling-chibi-message.png'],
+  ['dec26-nikuniku-029o-10', 'nikuniku_029o@skeb/converted/4029553-chibi-outlined.png'],
+  ['dec26-pixel25258-1', 'Pixel25258@skeb/4070370-1.gif'],
+  ['dec26-pixel25258-2', 'Pixel25258@skeb/4070370-2.gif'],
+  ['dec26-pixel25258-3', 'Pixel25258@skeb/4070370-3.gif'],
+  ['dec26-pixel25258-4', 'Pixel25258@skeb/4070370-4.gif'],
+  ['dec26-pixel25258-5', 'Pixel25258@skeb/4070370-5.gif'],
+  ['dec26-pixel25258-6', 'Pixel25258@skeb/4070370-6.gif'],
+  ['dec26-pixel25258-7', 'Pixel25258@skeb/4070370-7.gif'],
+  ['dec26-pixel25258-8', 'Pixel25258@skeb/4070370-8.gif'],
+  ['dec26-pixel25258-9', 'Pixel25258@skeb/4070370-9.gif'],
+  ['dec26-pixel25258-10', 'Pixel25258@skeb/4070370-10.gif'],
+  ['dec26-pixel25258-11', 'Pixel25258@skeb/4070370-11.gif'],
+  ['dec26-tunamagurosabu-1', 'tunamagurosabu@skeb/converted/4068817-1-full-resolution.png'],
+  ['dec26-tunamagurosabu-2', 'tunamagurosabu@skeb/converted/4068817-2-full-resolution.png'],
+  ['dec26-aoi-suzu-1', 'Aoi_Suzu_@skeb/converted/4029551-expression-1-clean-no-message.png'],
+  ['dec26-aoi-suzu-2', 'Aoi_Suzu_@skeb/converted/4029551-expression-1-clean-message.png'],
+  ['dec26-aoi-suzu-3', 'Aoi_Suzu_@skeb/converted/4029551-expression-2-clean-no-message.png'],
+  ['dec26-aoi-suzu-4', 'Aoi_Suzu_@skeb/converted/4029551-expression-2-clean-message.png'],
+  ['dec26-aoi-suzu-5', 'Aoi_Suzu_@skeb/converted/4029551-expression-1-transparent.png'],
+  ['dec26-aoi-suzu-6', 'Aoi_Suzu_@skeb/converted/4029551-expression-2-transparent.png'],
+  ['dec26-tnnmyc2-1', 'tnnmyc2@skeb/4119928-1.mp4'],
+  ['dec26-ume-sabu-boshi-1', 'ume_sabu_boshi@skeb/4068825-1.mp4'],
+  ['dec26-ume-sabu-boshi-2', 'ume_sabu_boshi@skeb/4068825-2.mp4'],
+  ['dec26-ume-sabu-boshi-3', 'ume_sabu_boshi@skeb/4068825-3.mp4'],
   ['audit-n2m-message', 'S:/Codex/outputs/2026-11-02/skeb-4046164/originals/N2M_nk@skeb/converted/4046164-2-artist-message.png'],
   ['audit-amaxa-clean', 'S:/Codex/outputs/2026-11-02/skeb-full-audit/recovered/amaxa58700@skeb/converted/3836124-current-no-message.png'],
   ['audit-amaxa-message', 'S:/Codex/outputs/2026-11-02/skeb-full-audit/recovered/amaxa58700@skeb/converted/3836124-current-artist-message.png'],
@@ -57,7 +91,17 @@ await mkdir(destination, { recursive: true });
 const inventory = [];
 for (const [id, file] of sources) {
   if (process.env.OKISO_GALLERY_SOURCE_PREFIX && !id.startsWith(process.env.OKISO_GALLERY_SOURCE_PREFIX)) continue;
-  const input = resolve(root, file);
+  const source = resolve(root, file);
+  const video = file.endsWith('.mp4');
+  if (video) {
+    // Preserve presentation timestamps and any delivered audio. Strip private metadata.
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', source, '-map', '0:v:0', '-map', '0:a?',
+      '-map_metadata', '-1', '-map_chapters', '-1', '-vf', 'scale=1280:1800:force_original_aspect_ratio=decrease:force_divisible_by=2',
+      '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-fps_mode', 'passthrough',
+      '-c:a', 'copy', '-movflags', '+faststart', resolve(destination, id + '.mp4')]);
+  }
+  const input = video ? execFileSync('ffmpeg', ['-v', 'error', '-i', source, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-'],
+    { maxBuffer: 16 * 1024 * 1024 }) : source;
   const meta = await sharp(input).metadata();
   const main = await sharp(input).resize({ width: 1280, height: 1800, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 86, alphaQuality: 100, effort: 5 }).toFile(resolve(destination, `${id}.webp`));
@@ -68,10 +112,10 @@ for (const [id, file] of sources) {
       .webp({ quality: 84, alphaQuality: 100, effort: 5 }).toFile(resolve(destination, `${id}-mid.webp`));
   }
   if ((meta.pages || 1) > 1) {
-    await sharp(input, { animated: true }).resize({ width: 480 }).webp({ quality: 82, effort: 5 })
+    await sharp(input, { animated: true }).resize({ width: meta.pages > 100 ? 320 : 480 }).webp({ quality: meta.pages > 100 ? 72 : 82, effort: 5 })
       .toFile(resolve(destination, `${id}-motion.webp`));
   }
-  inventory.push({ id, source: file, width: main.width, height: main.height, animated: (meta.pages || 1) > 1, bytes: main.size });
+  inventory.push({ id, source: file, width: main.width, height: main.height, animated: (meta.pages || 1) > 1, video, bytes: main.size });
 }
 await writeFile(resolve(destination, '..', 'asset-inventory.json'), JSON.stringify(inventory, null, 2));
 console.log(JSON.stringify(inventory));

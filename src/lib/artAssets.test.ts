@@ -37,9 +37,16 @@ test("gallery groups credited works and ships every version within image budgets
         assert(Math.abs(mid.height! - version.height * 960 / version.width) <= 1, `${version.mid} keeps the aspect ratio`);
         assert(statSync(`public${version.mid}`).size <= statSync(`public${version.src}`).size, version.mid);
       }
+      if (version.video) {
+        assert.equal(work.medium, "animation");
+        assert.match(version.video, /^\/art\/gallery\/[a-z0-9-]+\.mp4$/);
+        assert.equal(readFileSync(`public${version.video}`).toString("ascii", 4, 8), "ftyp");
+      }
       if (version.motion) {
         const animation = await sharp(`public${version.motion}`, { animated: true }).metadata();
-        const expected = work.id === 'otori' ? { frames: 100, duration: 4000 } : { frames: 31, duration: 1400 };
+        const pixelFrames = [104, 104, 48, 48, 16, 16, 16, 16, 16, 8, 8][work.variants.indexOf(version)];
+        const expected = work.id === 'pixel25258' ? { frames: pixelFrames, duration: pixelFrames * 110 }
+          : work.id === 'otori' ? { frames: 100, duration: 4000 } : { frames: 31, duration: 1400 };
         assert.equal(animation.pages, expected.frames, "all delivered animation frames are preserved");
         assert.equal(animation.delay?.reduce((a, b) => a + b, 0), expected.duration, "original timing is preserved");
         assert(statSync(`public${version.motion}`).size < 1_500_000, version.motion);

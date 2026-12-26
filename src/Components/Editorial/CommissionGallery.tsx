@@ -43,7 +43,7 @@ function GalleryThumbnail({ work, eager }: { work: GalleryWork; eager: boolean }
   return <div ref={ref} className={`ed-gallery-mount ${animation ? "ed-gallery-mount-animation" : ""}`}>
     <img src={active && motionReady && animation ? animation : work.small} alt={work.description} width={work.width} height={work.height} loading={eager ? "eager" : "lazy"} decoding="async" />
     <span className="ed-gallery-expand"><ArrowUpRight size={20} /></span>
-    {animation && <span className="ed-gallery-badge"><Play size={11} /> animated</span>}
+    {work.medium === "animation" && <span className="ed-gallery-badge"><Play size={11} /> animated</span>}
   </div>;
 }
 
@@ -61,8 +61,10 @@ function GalleryCard({ work, eager, onOpen }: { work: GalleryWork; eager: boolea
 function Artwork({ work, variant, animate = false }: { work: GalleryWork; variant: GalleryVariant; animate?: boolean }) {
   const { ref, active } = useAmbientVisibility();
   return <div ref={ref} className="ed-gallery-artwork">
-    <img src={animate && active && variant.motion ? variant.motion : variant.src} alt={`${work.title} — ${variant.label}, by ${work.artist}`}
-      width={variant.width} height={variant.height} decoding="async" />
+    {variant.video ? <video key={variant.video} controls playsInline preload="metadata" poster={variant.src}
+      src={variant.video} aria-label={`${work.title} — ${variant.label}, by ${work.artist}`} />
+      : <img src={animate && active && variant.motion ? variant.motion : variant.src} alt={`${work.title} — ${variant.label}, by ${work.artist}`}
+      width={variant.width} height={variant.height} decoding="async" />}
   </div>;
 }
 
@@ -76,7 +78,7 @@ function ArtworkViewer({ work, onClose, previous, next, position, total }: {
   useEffect(() => { setVariantIndex(0); setPlaying(true); }, [work.id]);
   useEffect(() => {
     const handle = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || /INPUT|SELECT|TEXTAREA/.test((event.target as HTMLElement)?.tagName)) return;
+      if (event.target instanceof HTMLVideoElement || event.altKey || event.ctrlKey || event.metaKey || /INPUT|SELECT|TEXTAREA/.test((event.target as HTMLElement)?.tagName)) return;
       if (event.key === "ArrowLeft") { event.preventDefault(); previous(); }
       if (event.key === "ArrowRight") { event.preventDefault(); next(); }
     };

@@ -7,6 +7,7 @@ export interface GalleryVariant {
   width: number;
   height: number;
   motion?: string;
+  video?: string;
   /** 960px-wide resize of `src` for still variants wider than 1100px (scripts/prepare-gallery-mids.mts). */
   mid?: string;
 }
@@ -32,9 +33,78 @@ const original = (art: typeof commissionArt[number]): GalleryVariant => ({
   ...(art.width > 1100 ? { mid: art.src.replace('-1280.webp', '-960.webp') } : {}),
 });
 
-// Skeb work/creator identities verified in signed-in deliveries through October 31, 2026.
+// Skeb work/creator identities verified in signed-in deliveries through December 26, 2026.
 // Keep private request text, delivery URLs and purchase details out of this catalog.
 export const galleryWorks: GalleryWork[] = [
+  { id: 'nikuniku-029o', artist: '@nikuniku_029o', title: 'Shoulder companion', medium: 'illustration',
+    description: 'Two expressions, a tiny octopus on OKISO’s shoulder and a chibi inset.',
+    artistUrl: 'https://skeb.jp/@nikuniku_029o', workUrl: 'https://skeb.jp/@nikuniku_029o/works/285',
+    small: '/art/gallery/dec26-nikuniku-029o-1-thumb.webp', width: 1000, height: 1000,
+    variants: [
+      variant('dec26-nikuniku-029o-1', 'Portrait with chibi', 1000, 1000),
+      variant('dec26-nikuniku-029o-2', 'Smiling with chibi', 1000, 1000),
+      variant('dec26-nikuniku-029o-3', 'Portrait', 1000, 1000),
+      variant('dec26-nikuniku-029o-4', 'Smiling', 1000, 1000),
+      variant('dec26-nikuniku-029o-5', 'Open eyes · Transparent', 1280, 1024),
+      variant('dec26-nikuniku-029o-6', 'Smiling · Transparent', 1280, 1024),
+      variant('dec26-nikuniku-029o-7', 'Chibi', 706, 622),
+      variant('dec26-nikuniku-029o-8', 'Artist message', 1000, 1000),
+      variant('dec26-nikuniku-029o-9', 'Smiling · Artist message', 1000, 1000),
+      variant('dec26-nikuniku-029o-10', 'Outlined chibi', 390, 345),
+    ] },
+  { id: 'pixel25258', artist: '@Pixel25258', title: 'Pixel portraits', medium: 'animation',
+    description: 'Animated pixel portraits of OKISO and the red octopus, together and individually.',
+    artistUrl: 'https://skeb.jp/@Pixel25258', workUrl: 'https://skeb.jp/@Pixel25258/works/140',
+    small: '/art/gallery/dec26-pixel25258-1-thumb.webp', width: 1280, height: 720,
+    variants: [
+      variant('dec26-pixel25258-1', 'Gold frame · Artist message', 1280, 720, true),
+      variant('dec26-pixel25258-2', 'Gold frame', 1280, 720, true),
+      variant('dec26-pixel25258-3', 'Gold frame · Short loop', 1280, 720, true),
+      variant('dec26-pixel25258-4', 'Red frame', 1280, 720, true),
+      variant('dec26-pixel25258-5', 'Portrait · Artist message', 1280, 960, true),
+      variant('dec26-pixel25258-6', 'Portrait', 1280, 960, true),
+      variant('dec26-pixel25258-7', 'Eyes closed', 1280, 960, true),
+      variant('dec26-pixel25258-8', 'Pointing · Artist message', 1280, 1013, true),
+      variant('dec26-pixel25258-9', 'Pointing', 1280, 1013, true),
+      variant('dec26-pixel25258-10', 'Octopus · Artist message', 1280, 1013, true),
+      variant('dec26-pixel25258-11', 'Octopus', 1280, 1013, true),
+    ] },
+  { id: 'tunamagurosabu', artist: '@tunamagurosabu', title: 'A little peace sign', medium: 'illustration',
+    description: 'OKISO holds a small red octopus and flashes a peace sign.',
+    artistUrl: 'https://skeb.jp/@tunamagurosabu', workUrl: 'https://skeb.jp/@tunamagurosabu/works/19',
+    small: '/art/gallery/dec26-tunamagurosabu-1-thumb.webp', width: 1280, height: 1280,
+    variants: [
+      variant('dec26-tunamagurosabu-1', 'Pink stripes', 1280, 1280),
+      variant('dec26-tunamagurosabu-2', 'Transparent', 1280, 1280),
+    ] },
+  { id: 'aoi-suzu', artist: '@Aoi_Suzu_', title: 'Outstretched hand', medium: 'illustration',
+    description: 'Two full-length portraits of OKISO reaching forward against red geometric shapes.',
+    artistUrl: 'https://skeb.jp/@Aoi_Suzu_', workUrl: 'https://skeb.jp/@Aoi_Suzu_/works/367',
+    small: '/art/gallery/dec26-aoi-suzu-1-thumb.webp', width: 1273, height: 1800,
+    variants: [
+      variant('dec26-aoi-suzu-1', 'Portrait', 1273, 1800),
+      variant('dec26-aoi-suzu-2', 'Artist message', 1273, 1800),
+      variant('dec26-aoi-suzu-3', 'Alternate portrait', 1273, 1800),
+      variant('dec26-aoi-suzu-4', 'Alternate · Artist message', 1273, 1800),
+      variant('dec26-aoi-suzu-5', 'Transparent', 1280, 1736),
+      variant('dec26-aoi-suzu-6', 'Alternate · Transparent', 1280, 1736),
+    ] },
+  { id: 'tnnmyc2', artist: '@tnnmyc2', title: 'Signal interference', medium: 'animation',
+    description: 'A short video of OKISO with analog distortion and sound.',
+    artistUrl: 'https://skeb.jp/@tnnmyc2', workUrl: 'https://skeb.jp/@tnnmyc2/works/33',
+    small: '/art/gallery/dec26-tnnmyc2-1-thumb.webp', width: 1280, height: 721,
+    variants: [
+      { ...variant('dec26-tnnmyc2-1', 'Video with sound', 1280, 721), video: '/art/gallery/dec26-tnnmyc2-1.mp4' },
+    ] },
+  { id: 'ume-sabu-boshi', artist: '@ume_sabu_boshi', title: 'Neon smile', medium: 'animation',
+    description: 'A violet and pink animation of OKISO beside a bright red octopus.',
+    artistUrl: 'https://skeb.jp/@ume_sabu_boshi', workUrl: 'https://skeb.jp/@ume_sabu_boshi/works/80',
+    small: '/art/gallery/dec26-ume-sabu-boshi-1-thumb.webp', width: 1280, height: 720,
+    variants: [
+      { ...variant('dec26-ume-sabu-boshi-1', 'Framed', 1280, 720), video: '/art/gallery/dec26-ume-sabu-boshi-1.mp4' },
+      { ...variant('dec26-ume-sabu-boshi-2', 'Alternate', 1280, 720), video: '/art/gallery/dec26-ume-sabu-boshi-2.mp4' },
+      { ...variant('dec26-ume-sabu-boshi-3', 'Green screen', 1280, 720), video: '/art/gallery/dec26-ume-sabu-boshi-3.mp4' },
+    ] },
   { id: 'n2m-nk', artist: '@N2M_nk', title: 'a little mascot kiss', medium: 'illustration',
     description: 'OKISO holding a red mascot, with a smiling chibi and a pink backdrop, illustrated by @N2M_nk.',
     artistUrl: 'https://skeb.jp/@N2M_nk', workUrl: 'https://skeb.jp/@N2M_nk/works/29',
