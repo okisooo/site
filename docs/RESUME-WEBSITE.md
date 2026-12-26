@@ -1,3 +1,25 @@
+## Skeb archive and gallery update — December 26, 2026
+
+The gallery now includes @nikuniku_029o, @Pixel25258, @tunamagurosabu,
+@Aoi_Suzu_, @tnnmyc2 and @ume_sabu_boshi. Release c6a1bd231d6aa158c25e1f2add69c7b9fdea38f9
+passed workflow 51936400658. Pages workflow 51936659189 deployed
+cac00dfd3fef7ea7e6dc7112f50b97a22ef04af2. Live checks covered all six
+credited cards, 33 viewer variants and 95 matching derivative hashes.
+All 11 animated WebPs retained their frame counts and durations. All four
+MP4 derivatives played in the viewer. The delivered audio stream matched
+byte for byte. Run scripts/prepare-gallery-assets.mjs with the dec26- prefix
+and FFmpeg on PATH to reproduce these assets.
+
+The physical archive is D:/FOLDERS/Commissions/Bought/OKISO/ with exports
+under each artist's converted/ directory. Local evidence and web derivatives
+are in S:/Codex/outputs/2026-12-26/skeb/ and its gallery/ directory.
+The six works account for 103 local files. The private importer covered
+102 files across 101 distinct hashes. All 101 previews passed verification
+and both anonymous original requests returned 404 for each ID. One layered
+file exceeds the approved 128 MiB cap and remains local. The live gallery
+uses its display derivatives. The primary working copy's unrelated changes
+were excluded from this release.
+
 ## Release sync incident — 2026-11-19
 
 The Too Lost OAuth token endpoint on `toolost.com` returned a Cloudflare block during the November credential rotation. The release sync now uses the OAuth endpoint on Too Lost's API host. If token refresh fails, the workflow warns and continues with Spotify while retaining existing release metadata. See [release sync](release-sync.md) for the recovery procedure.
